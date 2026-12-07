@@ -1,0 +1,29 @@
+{
+  "format": "ehupdate/1",
+  "channel": "stable",
+  "sequence": 1796669915,
+  "published": "2026-12-07T18:58:35.522Z",
+  "os": {
+    "version": "0.1.0",
+    "notes": "ekowHinson preview: one OS for every screen, with Francis built in.\n\n**Download:** pick the file for your system below, or use the website, which picks it for you.\n\n| System | File |\n| --- | --- |\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\n\n**These preview builds are not code-signed yet.**\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\n\nGitHub shows a SHA-256 checksum next to each file."
+  },
+  "apps": [
+    {
+      "id": "com.ekowhinson.theoffice",
+      "version": "0.2.0",
+      "url": "https://github.com/ekowhinson/os/releases/download/app-packages/theoffice-0.2.0.zip",
+      "sha256": "2b16133357efaec2b1f167ceeab07ad1ba278fc3c1c6650f3bad0038d95d9210",
+      "sizeBytes": 7659104,
+      "notes": ""
+    },
+    {
+      "id": "com.ekowhinson.suapon",
+      "version": "0.1.0",
+      "url": "https://github.com/ekowhinson/os/releases/download/app-packages/suapon-0.1.0.zip",
+      "sha256": "eaf0576aa1b429375d803179d8d11a55fee16e0974e3b7ac152373da3021dd05",
+      "sizeBytes": 7261381,
+      "notes": ""
+    }
+  ],
+  "models": []
+}
