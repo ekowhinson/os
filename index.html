@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ekowHinson: one OS for every screen, with Francis built in</title>
+  <meta name="description" content="ekowHinson is a virtual OS that runs on top of Windows, macOS and Linux, with theOffice, Suapon, the Ananse Ntentan browser and Francis, its own on-device AI. Free to download." />
+  <meta name="theme-color" content="#0f1012" />
+  <meta property="og:title" content="ekowHinson" />
+  <meta property="og:description" content="One OS for every screen, with Francis, its own on-device AI." />
+  <meta property="og:image" content="assets/shot-hero.webp" />
+  <meta property="og:type" content="website" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="ekowHinson home">
+        <img src="assets/logo.png" alt="" width="28" height="28" />
+        <span>ekowHinson</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#francis">Francis</a>
+        <a href="#apps">Apps</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#everywhere">Everywhere</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-small" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal"><span class="dot"></span> Version <span data-version>0.1</span> preview, free to download</p>
+        <h1 class="reveal">One OS for every screen.<br /><span class="grad">Your own AI inside.</span></h1>
+        <p class="lede reveal">ekowHinson runs on top of the computer you already have. It brings one desktop, one set of apps and Francis, an AI that lives on your device, to Windows, macOS and Linux, with phones and tablets next.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" id="hero-download" href="#download">
+            <span class="os-icon" data-os-icon aria-hidden="true"></span>
+            <span data-hero-label>Download ekowHinson</span>
+          </a>
+          <a class="btn btn-ghost" href="#download">All platforms</a>
+        </div>
+        <p class="fine reveal" data-hero-fine>Free. No account needed. Your files stay on your device.</p>
+      </div>
+      <div class="wrap">
+        <figure class="screen reveal">
+          <picture>
+            <img src="assets/shot-hero.webp" width="1920" height="1200" alt="The ekowHinson desktop with theOffice open, showing Word, Numbers, Present, Design, Analyze, Create with Francis and the full app list, with the Ask Francis bar at the top and the dock at the bottom." />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section class="pillars wrap" aria-label="Highlights">
+      <div class="pillar reveal">
+        <h3>Runs on what you own</h3>
+        <p>Install it like any app. ekowHinson opens as a full desktop on Windows, macOS and Linux, and gets out of the way when you close it.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Your AI, not a rented one</h3>
+        <p>Francis runs on our own models, on your device. No API keys, no cloud account, nothing you type sent to someone else's server.</p>
+      </div>
+      <div class="pillar reveal">
+        <h3>Apps that ask first</h3>
+        <p>Every app runs in its own sandbox and must ask before it reads a file or sends a notification. You can see and undo every grant.</p>
+      </div>
+    </section>
+
+    <!-- Francis -->
+    <section class="feature" id="francis">
+      <div class="wrap split">
+        <div class="copy">
+          <p class="kicker">Francis</p>
+          <h2>An assistant that lives on your device.</h2>
+          <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere and ask. Francis answers questions, drafts documents in theOffice, makes flashcards and quizzes in Suapon, and summarises web pages in the browser. It understands the whole OS because it is part of it.</p>
+          <ul class="ticks">
+            <li>Runs on your device and keeps working offline</li>
+            <li>Picks a model size that fits your computer, from 0.5 GB to 5.7 GB</li>
+            <li>Apps must ask before they can use it, and it never sees what you don't give it</li>
+          </ul>
+          <p class="note"><strong>Honest status:</strong> Francis downloads its model the first time you use it. Today's models are previews built on open models with Francis's personality; our own fine-tuned models arrive as free updates.</p>
+        </div>
+        <figure class="screen tilt reveal">
+          <img src="assets/shot-francis.webp" width="1920" height="1200" loading="lazy" alt="The Ask Francis bar open over the desktop, with the note: Francis runs on this device. Nothing you type leaves it." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="feature" id="apps">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="kicker">Built-in apps</p>
+          <h2>Work and study, ready on day one.</h2>
+          <p>theOffice, Suapon and the Ananse Ntentan browser come installed. They are built for ekowHinson and keep your work on your device.</p>
+        </div>
+        <div class="apps">
+          <article class="app-card reveal">
+            <div class="app-icon office" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>theOffice</h3>
+            <p>A full office suite: Word, Numbers, Present, Design, Analyze, PDF, Notebook, Brainstorm, Organizer, Calendar, Contacts and more, with Create with Francis. Opens .docx, .xlsx, .csv and .pptx files.</p>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-icon suapon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>
+            </div>
+            <h3>Suapon</h3>
+            <p>Your study companion. Organise courses, take notes, quiz yourself and track progress, with your study data kept on your device.</p>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-icon ananse" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+            </div>
+            <h3>Ananse Ntentan</h3>
+            <p>The ekowHinson browser, named for Ananse's web. Tabs, private browsing, bookmarks and downloads, DuckDuckGo by default, and Francis to summarise any page.</p>
+          </article>
+          <article class="app-card reveal">
+            <div class="app-icon notes" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Notes</h3>
+            <p>Quick notes saved straight to your ekowHinson files, in plain text and Markdown you can open anywhere.</p>
+          </article>
+        </div>
+        <figure class="screen reveal">
+          <img src="assets/shot-apps.webp" width="1920" height="1200" loading="lazy" alt="Suapon, the study companion, open over theOffice on the ekowHinson desktop." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="feature" id="privacy">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="kicker">Private by design</p>
+          <h2>Nothing happens behind your back.</h2>
+        </div>
+        <div class="grid3">
+          <div class="tile reveal">
+            <span class="tile-num">01</span>
+            <h3>Every call is checked</h3>
+            <p>Apps can't reach your computer directly. Each request goes through the ekowHinson core, which checks that the app holds the permission it needs.</p>
+          </div>
+          <div class="tile reveal">
+            <span class="tile-num">02</span>
+            <h3>Every action is logged</h3>
+            <p>The core keeps an audit log of what each app did and when, so you can always see who touched what.</p>
+          </div>
+          <div class="tile reveal">
+            <span class="tile-num">03</span>
+            <h3>Your data stays home</h3>
+            <p>Files, notes and study progress live on your device. The built-in apps don't need our servers, and Francis doesn't need the internet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Everywhere -->
+    <section class="feature" id="everywhere">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <p class="kicker">Everywhere</p>
+          <h2>Phone to desktop, one OS.</h2>
+          <p>ekowHinson adapts its layout to the screen it's on. A full desktop with windows on a laptop, a focused one-app view on a phone, and the same apps and files on both.</p>
+          <div class="platforms">
+            <span class="chip on">Windows</span>
+            <span class="chip on">macOS</span>
+            <span class="chip on">Linux</span>
+            <span class="chip">Android, coming</span>
+            <span class="chip">iOS and iPadOS, coming</span>
+          </div>
+        </div>
+        <figure class="phone reveal">
+          <img src="assets/shot-phone.webp" width="780" height="1688" alt="ekowHinson in its phone layout, showing the Welcome app and the dock." />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="download" id="download">
+      <div class="glow small" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="center-head">
+          <p class="kicker">Download</p>
+          <h2>Get ekowHinson <span data-version>0.1</span>.</h2>
+          <p data-release-meta>Free for Windows, macOS and Linux.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card" data-platform="windows">
+            <div class="dl-head">
+              <span class="os-icon win" aria-hidden="true"></span>
+              <div><h3>Windows</h3><p>Windows 10 and 11, 64-bit</p></div>
+            </div>
+            <div class="dl-links" data-links></div>
+            <details class="howto">
+              <summary>First launch on Windows</summary>
+              <p>This preview isn't code-signed yet, so Windows SmartScreen may say it "protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+            </details>
+          </article>
+
+          <article class="dl-card" data-platform="mac">
+            <div class="dl-head">
+              <span class="os-icon mac" aria-hidden="true"></span>
+              <div><h3>macOS</h3><p>macOS 11 or later, Apple silicon and Intel</p></div>
+            </div>
+            <div class="dl-links" data-links></div>
+            <details class="howto">
+              <summary>First launch on macOS</summary>
+              <p>This preview isn't notarized by Apple yet. Drag ekowHinson to Applications, then right-click it and choose <strong>Open</strong>. If macOS says the app is damaged, run this once in Terminal:</p>
+              <pre><code>xattr -dr com.apple.quarantine /Applications/ekowHinson.app</code></pre>
+            </details>
+          </article>
+
+          <article class="dl-card" data-platform="linux">
+            <div class="dl-head">
+              <span class="os-icon linux" aria-hidden="true"></span>
+              <div><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p></div>
+            </div>
+            <div class="dl-links" data-links></div>
+            <details class="howto">
+              <summary>Installing on Linux</summary>
+              <p>On Debian or Ubuntu, open the .deb or run <code>sudo apt install ./ekowHinson_*.deb</code>. For any other distribution, make the AppImage executable with <code>chmod +x</code> and run it.</p>
+            </details>
+          </article>
+        </div>
+
+        <p class="dl-foot">
+          <span data-release-link>Every build is on the <a href="#" data-releases-href>releases page</a>, with release notes and SHA-256 checksums.</span>
+          Signed Windows and notarized macOS builds are on the way.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="feature" id="faq">
+      <div class="wrap narrow">
+        <div class="center-head">
+          <p class="kicker">Questions</p>
+          <h2>Good to know.</h2>
+        </div>
+        <details class="faq"><summary>Does ekowHinson replace Windows or macOS?</summary><p>No. It installs like a normal app and runs on top of your current system, so nothing about your computer changes. Close it and you're back where you were.</p></details>
+        <details class="faq"><summary>Is it free?</summary><p>Yes. The preview is free to download and use, with no account and no subscription.</p></details>
+        <details class="faq"><summary>Does Francis send my data anywhere?</summary><p>No. Francis runs on our own models on your device, with no third-party AI service or API key involved. What you type stays on your computer.</p></details>
+        <details class="faq"><summary>How big is the download?</summary><p>The installer is small. Francis's model is downloaded separately the first time you use it, and ekowHinson suggests a size that fits your computer's memory: 0.5 GB, 1.3 GB, 2.7 GB or 5.7 GB. Each download is checked before it's used.</p></details>
+        <details class="faq"><summary>How do I get updates?</summary><p>New versions are published here and on the releases page, with notes on what changed. Automatic updates from inside ekowHinson are on the way, so soon you will only need to download it once.</p></details>
+        <details class="faq"><summary>Why does my computer warn me when I open it?</summary><p>The preview builds aren't code-signed or notarized yet, so Windows and macOS can't verify the publisher. The download cards above show how to open it. Signed builds are coming.</p></details>
+        <details class="faq"><summary>Are these the same theOffice and SuaponAI I use on the web?</summary><p>They're editions made for ekowHinson. They keep your work on your device and don't sign in to the web services, so your web accounts and the OS apps are separate.</p></details>
+        <details class="faq"><summary>When are phones and tablets coming?</summary><p>The shell already has a phone and tablet layout. Android and iOS builds follow once the desktop preview is stable.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <div class="brand"><img src="assets/logo.png" alt="" width="24" height="24" /><span>ekowHinson</span></div>
+      <p>One OS for every screen, with Francis built in.</p>
+      <p class="muted">&copy; <span data-year>2026</span> ekowHinson</p>
+    </div>
+  </footer>
+</body>
+</html>
