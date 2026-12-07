@@ -1,0 +1,210 @@
+name: Release
+
+# Builds ekowHinson installers from the private source repository and publishes
+# them as a release of THIS public repository, where GitHub Actions minutes are
+# free. Then publishes the update feed under updates/<channel>/ (served at
+# https://ekowhinson.github.io/os/updates/).
+#
+# Run it from Actions -> Release -> Run workflow with the tag to release, e.g.
+# v0.1.1. The tag must equal "version" in apps/shell/src-tauri/tauri.conf.json
+# at the chosen source ref.
+#
+# Setup (once):
+#   secrets.SOURCE_TOKEN                fine-grained token, Contents: read on ekowhinson/ekowhinson-os
+#   secrets.TAURI_SIGNING_PRIVATE_KEY   the update signing key (~/.tauri/ekowhinson-updates.key)
+#   secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+#   vars.EH_UPDATER_PUBKEY              the matching public key
+#
+# Source code is never written to this repository; build logs are public, so
+# nothing secret may be printed.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release, e.g. v0.1.1 (must match tauri.conf.json)"
+        required: true
+      ref:
+        description: "Branch, tag or commit of ekowhinson/ekowhinson-os to build"
+        required: true
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag }}
+
+env:
+  TAG: ${{ inputs.tag }}
+  SRC_REPO: ekowhinson/ekowhinson-os
+  REPO: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  draft:
+    name: Draft the release
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check setup
+        env:
+          SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+        run: '[ -n "$SOURCE_TOKEN" ] || { echo "::error::secrets.SOURCE_TOKEN is not set"; exit 1; }'
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SRC_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Check the tag matches the app version
+        run: |
+          version=$(node -p "require('./apps/shell/src-tauri/tauri.conf.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match tauri.conf.json version $version"
+            exit 1
+          fi
+      - name: Create a draft release (or reuse one)
+        run: |
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --draft --target main \
+              --title "ekowHinson ${TAG#v}" \
+              --notes-file .github/release-notes.md
+          fi
+
+  installers:
+    name: Installer (${{ matrix.name }})
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest, args: "--bundles nsis" }
+          # Intel runner: the Apple-silicon pool is often too busy to pick jobs up;
+          # the universal build cross-compiles the arm64 half.
+          - { name: macOS, os: macos-15-intel, args: "--target universal-apple-darwin --bundles app,dmg" }
+          - { name: Linux, os: ubuntu-22.04, args: "--bundles deb,appimage" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SRC_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libasound2-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          EH_UPDATER_PUBKEY: ${{ vars.EH_UPDATER_PUBKEY }}
+        run: |
+          extra=()
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ] && [ -n "$EH_UPDATER_PUBKEY" ]; then
+            config=$(node -e 'console.log(JSON.stringify({ bundle: { createUpdaterArtifacts: true }, plugins: { updater: { pubkey: process.env.EH_UPDATER_PUBKEY } } }))')
+            extra=(--config "$config")
+          else
+            echo "::warning::Update signing is not set up: this build will not update itself."
+            unset EH_UPDATER_PUBKEY
+          fi
+          pnpm tauri build ${{ matrix.args }} "${extra[@]}"
+      - name: Upload installers to the release
+        shell: bash
+        run: |
+          # find, not globstar: macOS runners use bash 3.2. Only ekowHinson* files:
+          # the AppImage bundler leaves its linuxdeploy tools in bundle/.
+          files=()
+          while IFS= read -r f; do files+=("$f"); done < <(find target -path '*/bundle/*' -type f -name 'ekowHinson*' \( \
+            -name '*.exe' -o -name '*.exe.sig' -o -name '*.dmg' -o -name '*.deb' \
+            -o -name '*.AppImage' -o -name '*.AppImage.sig' -o -name '*.app.tar.gz' -o -name '*.app.tar.gz.sig' \) | sort)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::No installers found"; exit 1; fi
+          printf '%s\n' "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --repo "$REPO" --clobber
+
+  publish:
+    name: Publish the release
+    needs: installers
+    runs-on: ubuntu-24.04
+    steps:
+      - run: gh release edit "$TAG" --repo "$REPO" --draft=false --latest
+
+  feed:
+    name: Publish the update feed
+    needs: publish
+    if: vars.EH_UPDATER_PUBKEY != ''
+    runs-on: ubuntu-22.04
+    env:
+      PUBKEY: ${{ vars.EH_UPDATER_PUBKEY }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      # A pre-release tag (v1.2.0-beta.1) goes to beta.
+      CHANNEL: ${{ contains(inputs.tag, '-') && 'beta' || 'stable' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SRC_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: feed
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Package apps
+        run: |
+          pnpm build:editions
+          node apps/shell/scripts/updates/package-apps.mjs "$PWD/dist-updates/apps"
+      - name: Upload app packages
+        run: |
+          gh release view app-packages --repo "$REPO" >/dev/null 2>&1 || \
+            gh release create app-packages --repo "$REPO" --prerelease --latest=false \
+              --title "App packages" --notes "Signed app updates for ekowHinson. Installed by Settings > Software Update; not meant for manual download."
+          gh release upload app-packages dist-updates/apps/*.zip --repo "$REPO" --clobber
+      - name: Fetch OS release signatures
+        run: |
+          mkdir -p dist-updates/sigs
+          gh release download "$TAG" --repo "$REPO" --pattern '*.sig' --dir dist-updates/sigs
+          gh release view "$TAG" --repo "$REPO" --json body -q .body > dist-updates/notes.md
+          ls dist-updates/sigs
+      - name: Build feed
+        run: |
+          dir="feed/updates/$CHANNEL"
+          node apps/shell/scripts/updates/build-feed.mjs --channel "$CHANNEL" --out "$dir" --previous "$dir" \
+            --models updates/models.json \
+            --os-version "${TAG#v}" --sigs dist-updates/sigs --os-notes-file dist-updates/notes.md \
+            --release-url "https://github.com/${REPO}/releases/download/${TAG}" \
+            --apps dist-updates/apps --apps-url "https://github.com/${REPO}/releases/download/app-packages"
+      - name: Sign and verify the index
+        run: |
+          rm -f "feed/updates/$CHANNEL/index.json.sig"
+          pnpm tauri signer sign "$PWD/feed/updates/$CHANNEL/index.json"
+          cargo run -q -p eh-update --example verify_feed -- "feed/updates/$CHANNEL" "$CHANNEL" "$PUBKEY"
+      - name: Publish
+        run: |
+          cd feed
+          git config user.name "ekowHinson updates"
+          git config user.email "actions@users.noreply.github.com"
+          git add "updates/$CHANNEL"
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "Publish $CHANNEL updates ($TAG)"
+          git pull --rebase
+          git push
