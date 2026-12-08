@@ -1,8 +1,8 @@
 {
   "format": "ehupdate/1",
   "channel": "stable",
-  "sequence": 1796717759,
-  "published": "2026-12-08T08:15:59.044Z",
+  "sequence": 1796718634,
+  "published": "2026-12-08T08:30:34.539Z",
   "os": {
     "version": "0.1.2",
     "notes": "ekowHinson preview: one OS for every screen, with Francis built in.\r\n\r\n**Download:** pick the file for your system below, or use the website, which picks it for you.\r\n\r\n| System | File |\r\n| --- | --- |\r\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\r\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\r\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\r\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\r\n\r\n**These preview builds are not code-signed yet.**\r\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\r\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\r\n\r\nGitHub shows a SHA-256 checksum next to each file."
