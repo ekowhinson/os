@@ -1,19 +1,19 @@
 {
-  "version": "0.1.4",
-  "notes": "## ekowHinson 0.1.4\n- **Personal course packs**: Suapon opens course packs signed with the owner's own key.\n\nekowHinson preview: one OS for every screen, with Francis built in.\n\n**Download:** pick the file for your system below, or use the website, which picks it for you.\n\n| System | File |\n| --- | --- |\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\n\n**These preview builds are not code-signed yet.**\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\n\nGitHub shows a SHA-256 checksum next to each file.",
-  "pub_date": "2026-12-10T12:54:35.258Z",
+  "version": "0.1.5",
+  "notes": "ekowHinson preview: one OS for every screen, with Francis built in.\r\n\r\n**Download:** pick the file for your system below, or use the website, which picks it for you.\r\n\r\n| System | File |\r\n| --- | --- |\r\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\r\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\r\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\r\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\r\n\r\n**These preview builds are not code-signed yet.**\r\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\r\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\r\n\r\nGitHub shows a SHA-256 checksum next to each file.",
+  "pub_date": "2026-12-11T08:58:43.145Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYVNCME4zRFg4enBpOXVCRlFuMjRGZ3pXaldNVVVIN1VYNjFvaE9za2FWYWtzYVd2U1Z1NDk4OFhROVI3cFZVTXd5SG16TGtnVTg0N3ZsZ2QyUTJHbFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTA0NDcxCWZpbGU6ZWtvd0hpbnNvbi5hcHAudGFyLmd6CXZlcnNpb246MC4xLjQKbFNjOEdjQmxWQXJrWWd3VzY1NEdDYXBPcjYvMVBzRWFDNFc4dEhOdnkxUmhoZTN2Qkx5ZzZGVU5KZ3FUTjVJSTNDNmFlSUhvWU13QW4xWFRtMlk1Qnc9PQo=",
-      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.4/ekowHinson.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYVdFM1FHWUMwTENlMHN5RkROUkpwcUhHT3M4eVNLT3pyQkFzQ2NCdGtSbFhyK2VlaXhDUm5Nc0dZMWU5S2sydXdNWi9VSTNaWkVJNXpuQmZpbDdOM2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc5MjgzCWZpbGU6ZWtvd0hpbnNvbi5hcHAudGFyLmd6CXZlcnNpb246MC4xLjUKU3hqblE2eVZxVWxoakhDR293cUNkSE5nNzN6UjVMQm5rd3Y1WVhYUnFFc091VERBcUlic3RYeXVxcktkbjE2UnJXWGFBdmo1WWRJTzJaTFQ5VDZLQmc9PQo=",
+      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.5/ekowHinson.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYVNCME4zRFg4enBpOXVCRlFuMjRGZ3pXaldNVVVIN1VYNjFvaE9za2FWYWtzYVd2U1Z1NDk4OFhROVI3cFZVTXd5SG16TGtnVTg0N3ZsZ2QyUTJHbFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTA0NDcxCWZpbGU6ZWtvd0hpbnNvbi5hcHAudGFyLmd6CXZlcnNpb246MC4xLjQKbFNjOEdjQmxWQXJrWWd3VzY1NEdDYXBPcjYvMVBzRWFDNFc4dEhOdnkxUmhoZTN2Qkx5ZzZGVU5KZ3FUTjVJSTNDNmFlSUhvWU13QW4xWFRtMlk1Qnc9PQo=",
-      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.4/ekowHinson.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYVdFM1FHWUMwTENlMHN5RkROUkpwcUhHT3M4eVNLT3pyQkFzQ2NCdGtSbFhyK2VlaXhDUm5Nc0dZMWU5S2sydXdNWi9VSTNaWkVJNXpuQmZpbDdOM2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc5MjgzCWZpbGU6ZWtvd0hpbnNvbi5hcHAudGFyLmd6CXZlcnNpb246MC4xLjUKU3hqblE2eVZxVWxoakhDR293cUNkSE5nNzN6UjVMQm5rd3Y1WVhYUnFFc091VERBcUlic3RYeXVxcktkbjE2UnJXWGFBdmo1WWRJTzJaTFQ5VDZLQmc9PQo=",
+      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.5/ekowHinson.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYWNmK2I5UTk4MEg2aFgwTnIxQU1PT3F1SnErWkJJNG83aGVucUxUWnd6QjRNUEhiZk0rMFd5akdKd0M0cENiby9QTjJSbHpzS0Y5aDlMM1V5d2dFOUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTA3MTg4CWZpbGU6ZWtvd0hpbnNvbl8wLjEuNF94NjQtc2V0dXAuZXhlClVPV1pYckpwWXNUN04yN2hDRUxsTTBiVnBtVnd6V0pITmlpZGp0VDFqdW9zR3dhY2IrSTU0R2J3amduckRNemRlRWRydWVvV2hqdEpUTXNNTUFueURRPT0K",
-      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.4/ekowHinson_0.1.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRM1kzcC9wa0VoYVcwNHUvTm4zWWRpWW1mYzFPTFNKbHgwQVowWGhvM3Z5OTVXOTNVemdMOXBBWUFXbHE5UzlIaGxYM1Z3cVhXWXROUUF5NmkzdGZOV1dac1dncUxVZVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc5NDk3CWZpbGU6ZWtvd0hpbnNvbl8wLjEuNV94NjQtc2V0dXAuZXhlCjFER0VnNDY4THFTNmlhQWFIYk92eUpjUnM3UVUza1JlZk9IcXdUMzJYOVNCSnl1VWt3K1ZrVWh2QTlUbmQ4b3E2NGdtNmFPNmFTWjVscXphRmM3akFBPT0K",
+      "url": "https://github.com/ekowhinson/os/releases/download/v0.1.5/ekowHinson_0.1.5_x64-setup.exe"
     }
   }
 }

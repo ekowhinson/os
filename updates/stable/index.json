@@ -1,18 +1,18 @@
 {
   "format": "ehupdate/1",
   "channel": "stable",
-  "sequence": 1796907275,
-  "published": "2026-12-10T12:54:35.260Z",
+  "sequence": 1796979523,
+  "published": "2026-12-11T08:58:43.147Z",
   "os": {
-    "version": "0.1.4",
-    "notes": "## ekowHinson 0.1.4\n- **Personal course packs**: Suapon opens course packs signed with the owner's own key.\n\nekowHinson preview: one OS for every screen, with Francis built in.\n\n**Download:** pick the file for your system below, or use the website, which picks it for you.\n\n| System | File |\n| --- | --- |\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\n\n**These preview builds are not code-signed yet.**\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\n\nGitHub shows a SHA-256 checksum next to each file."
+    "version": "0.1.5",
+    "notes": "ekowHinson preview: one OS for every screen, with Francis built in.\r\n\r\n**Download:** pick the file for your system below, or use the website, which picks it for you.\r\n\r\n| System | File |\r\n| --- | --- |\r\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\r\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\r\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\r\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\r\n\r\n**These preview builds are not code-signed yet.**\r\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\r\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\r\n\r\nGitHub shows a SHA-256 checksum next to each file."
   },
   "apps": [
     {
       "id": "com.ekowhinson.theoffice",
       "version": "0.3.0",
       "url": "https://github.com/ekowhinson/os/releases/download/app-packages/theoffice-0.3.0.zip",
-      "sha256": "c2138504c5c66781f2a5bbff90cb826a4f88b65e30ad498fbb6ca4fbee6b2e9d",
+      "sha256": "ae589ceffdd1fab28f410938941fc24581402cb29f762e2c1a10d33960b4e125",
       "sizeBytes": 9250187,
       "notes": ""
     },
@@ -20,7 +20,7 @@
       "id": "com.ekowhinson.suapon",
       "version": "0.2.0",
       "url": "https://github.com/ekowhinson/os/releases/download/app-packages/suapon-0.2.0.zip",
-      "sha256": "49384619cceb0ade94389c1a4e50e1d2d4ccdf316cfcdfe208b2c60ce58647f7",
+      "sha256": "31f16fa99f3f6566fe23167d41cbebe2faff9eb1c155828ecc5bcc2f2fca61da",
       "sizeBytes": 28268850,
       "notes": ""
     }
