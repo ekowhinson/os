@@ -1,18 +1,18 @@
 {
   "format": "ehupdate/1",
   "channel": "stable",
-  "sequence": 1797104426,
-  "published": "2026-12-12T19:40:26.864Z",
+  "sequence": 1797497528,
+  "published": "2026-12-17T08:52:08.743Z",
   "os": {
-    "version": "0.1.6",
-    "notes": "ekowHinson preview: one OS for every screen, with Francis built in.\n\n**Download:** pick the file for your system below, or use the website, which picks it for you.\n\n| System | File |\n| --- | --- |\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\n\n**These preview builds are not code-signed yet.**\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\n\nGitHub shows a SHA-256 checksum next to each file.\n\n## What's new in 0.1.6\n\n- **Code app:** an editor with tabs, a git panel, a Run tab with Preview, and Problems with \"Fix with Francis\".\n- Package apps as `.ehapp` and install them; export standalone apps for Windows, macOS, Linux, iOS and Android.\n- Exported phone apps stay clear of the status bar and notch.\n- **Design studio:** 28 app templates, 8 style kits, new parts and icons, and Francis adapts a template to your brief."
+    "version": "0.1.7",
+    "notes": "## What's new in 0.1.7\n\n- **Francis's models now come from our own private model store.** Our trained models are protected and need a one-time activation per device. It happens online automatically, or offline with a key for the device code.\n- **All four sizes of Francis (Mini, Lite, Standard, Pro) are now our own trained models.**\n- **The Code app uses Francis Code**, an untrained base model that does better at coding for now. Chat and other apps keep the trained Francis. Download it under Francis > Models > \"For the Code app\". The same section lets you choose which model the Code app uses.\n\nekowHinson preview: one OS for every screen, with Francis built in.\r\n\r\n**Download:** pick the file for your system below, or use the website, which picks it for you.\r\n\r\n| System | File |\r\n| --- | --- |\r\n| Windows 10 and 11 (64-bit) | `ekowHinson_*_x64-setup.exe` |\r\n| macOS 11 or later (Apple silicon and Intel) | `ekowHinson_*_universal.dmg` |\r\n| Debian / Ubuntu | `ekowHinson_*_amd64.deb` |\r\n| Any Linux | `ekowHinson_*_amd64.AppImage` |\r\n\r\n**These preview builds are not code-signed yet.**\r\n- Windows: if SmartScreen says it protected your PC, choose *More info*, then *Run anyway*.\r\n- macOS: right-click ekowHinson in Applications and choose *Open*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ekowHinson.app` once.\r\n\r\nGitHub shows a SHA-256 checksum next to each file."
   },
   "apps": [
     {
       "id": "com.ekowhinson.theoffice",
       "version": "0.3.0",
       "url": "https://github.com/ekowhinson/os/releases/download/app-packages/theoffice-0.3.0.zip",
-      "sha256": "fc04dee3bbad53607b3dfea774b561990f576e9f2678971d99be6bb46f070a94",
+      "sha256": "7df21698ef10aeccd0461d891a93ac194a518a81ea36676b1c2e47f96abf94cd",
       "sizeBytes": 9250187,
       "notes": ""
     },
@@ -20,7 +20,7 @@
       "id": "com.ekowhinson.suapon",
       "version": "0.2.0",
       "url": "https://github.com/ekowhinson/os/releases/download/app-packages/suapon-0.2.0.zip",
-      "sha256": "37b2eaf4245acdb3dbe7dba445728916b0bfae4940ea651472e61f710c96077e",
+      "sha256": "998319d5cbaf0cf1e3c617e0224d02c8f8ac4eb2425d504d48590f1addec05b0",
       "sizeBytes": 28268850,
       "notes": ""
     }
